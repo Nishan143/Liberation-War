@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liberation War Archive</title>
+  <!-- Load Bootstrap CSS from CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Load Font Awesome CSS from CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDsI5f3BsQ4O43SgYkR2hWq2U6n9jB6G1WzP2p1Jg4Q12vYwQ1N1I4zNq9C9YQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /*
+        * -------------------------------------------------------------------
+        * 1. Global & Typography
+        * -------------------------------------------------------------------
+        */
+
+    :root {
+      --bs-success: #198754;
+      /* Keeping Bootstrap's success color as the primary theme */
+      --bs-dark-green: #0c6a3c;
+      /* A slightly darker shade for hover/active states */
+      --bs-light-gray: #f8f9fa;
+      --bs-text-color: #343a40;
+      /* Darker text for better readability */
+      --bs-font-family: 'Georgia', serif;
+      /* Using a classic serif font for an 'archive' feel */
+      --bs-sans-font: 'Helvetica Neue', Arial, sans-serif;
+      /* For small text/labels */
+    }
+
+    body {
+      font-family: var(--bs-sans-font);
+      color: var(--bs-text-color);
+      background-color: #ffffff;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--bs-font-family);
+      font-weight: 700 !important;
+      /* Making headings bold */
+    }
+
+    .text-success {
+      color: var(--bs-success) !important;
+    }
+
+    /*
+        * -------------------------------------------------------------------
+        * 2. Header & Navigation (Navbar)
+        * -------------------------------------------------------------------
+        */
+
+    .navbar {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      /* Subtle shadow for depth */
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      color: #fff !important;
+      /* White color for links */
+      background-color: var(--bs-dark-green);
+      /* Darker green background on active/hover */
+      border-radius: 5px;
+    }
+
+    .btn-outline-light {
+      border-color: #ffffff;
+      color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #ffffff;
+      color: var(--bs-success);
+    }
+
+    /*
+        * -------------------------------------------------------------------
+        * 3. Hero Section
+        * -------------------------------------------------------------------
+        */
+
+    .hero {
+      /* Using a placeholder image for the background, replace this URL with your actual image */
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('images/bann.jpg') center/cover no-repeat;
+      color: white;
+      min-height: 45vh;
+      /* Minimum height for better visual impact */
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-text {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      /* Slightly smaller for better responsiveness */
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Responsive font size adjustment for smaller screens */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+    /*
+        * -------------------------------------------------------------------
+        * 4. Section Styling (Documents, Interviews, Gallery)
+        * -------------------------------------------------------------------
+        */
+
+    /* Use a slightly different background for visual separation */
+    .Documents,
+    .Gallery {
+      padding-top: 5rem !important;
+      padding-bottom: 5rem !important;
+    }
+
+    #interviews {
+      padding-top: 5rem !important;
+      padding-bottom: 5rem !important;
+      background-color: var(--bs-light-gray);
+      /* Light grey background for contrast */
+    }
+
+    /* Section Headings */
+    .display-5 {
+      border-bottom: 3px solid var(--bs-success);
+      display: inline-block;
+      padding-bottom: 5px;
+      margin-bottom: 1.5rem !important;
+    }
+
+
+    /*
+        * -------------------------------------------------------------------
+        * 5. Card & Element Styling
+        * -------------------------------------------------------------------
+        */
+
+    /* Card Styling */
+    .card {
+      border: none;
+      /* Remove default border */
+      border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      /* Subtle lift on hover */
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .card-title {
+      color: var(--bs-dark-green);
+      font-size: 1.3rem;
+    }
+
+    .btn-success {
+      background-color: var(--bs-success);
+      border-color: var(--bs-success);
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-success:hover {
+      background-color: var(--bs-dark-green);
+      border-color: var(--bs-dark-green);
+    }
+
+    /* Interview Section - Responsive Video Embed (16:9) */
+    .video-responsive {
+      overflow: hidden;
+      padding-bottom: 56.25%;
+      /* 16:9 Aspect Ratio */
+      position: relative;
+      height: 0;
+    }
+
+    .video-responsive iframe {
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      border: none;
+      border-top-left-radius: 10px;
+      /* Match card border radius */
+      border-top-right-radius: 10px;
+    }
+
+    /* Gallery Thumbnail Styling */
+    .thumbnail {
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      border-radius: 10px !important;
+    }
+
+    .thumbnail img {
+      transition: transform 0.5s ease;
+    }
+
+    .thumbnail img:hover {
+      transform: scale(1.05);
+      /* Zoom effect on hover */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ------------------------------------------------------------------- -->
+  <!-- HEADER & NAVBAR -->
+  <!-- ------------------------------------------------------------------- -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-success navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#">L-War</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link text-white active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#documents">Documents</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#interviews">Interviews</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#gallery">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#contact">Contact</a>
+            </li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+            <button class="btn btn-outline-light" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ------------------------------------------------------------------- -->
+  <!-- HERO SECTION -->
+  <!-- ------------------------------------------------------------------- -->
+  <section class="hero">
+    <div class="container hero-text text-center">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <h1 class="display-3 fw-bold">Liberation War Archive</h1>
+          <p class="lead mt-3">A digital repository preserving the historical documents, personal testimonies, and
+            visual evidence of the 1971 Liberation War.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------- -->
+  <!-- DOCUMENTS SECTION -->
+  <!-- ------------------------------------------------------------------- -->
+  <section id="documents" class="Documents py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 mb-4 text-center">
+          <h1 class="display-5 fw-normal">Documents</h1>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">Proclamation of Independence</h5>
+              <p class="card-text">Official document declaring the establishment of the sovereign state of Bangladesh.
+              </p>
+              <a href="#" class="btn btn-success">View Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">Mujibnagar Government Formation</h5>
+              <p class="card-text">Records concerning the first provisional government's formation and activities in
+                exile.
+              </p>
+              <a href="#" class="btn btn-success">View Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">Sector Commander Directives</h5>
+              <p class="card-text">Transcripts of key military and strategic directives issued to the Mukti Bahini
+                sector commanders.
+              </p>
+              <a href="#" class="btn btn-success">View Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">International Press Coverage</h5>
+              <p class="card-text">Collection of reports and editorials published by global media outlets during the
+                conflict.
+              </p>
+              <a href="#" class="btn btn-success">View Details <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------- -->
+  <!-- INTERVIEWS SECTION -->
+  <!-- ------------------------------------------------------------------- -->
+  <section id="interviews" class="section-content py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 mb-4 text-center">
+          <h2 class="display-5 fw-normal">Interviews</h2>
+          <p class="fs-5" style="font-style: italic;">First-hand accounts from freedom fighters, refugees, and
+            witnesses.</p>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="video-responsive card-img-top">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Placeholder Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Testimony of Veteran A: Sector Commander</h5>
+              <p class="card-text">
+                **Summary:** Recounting the strategic operations and challenges faced by freedom
+                fighters in Sector 2, particularly in Dhaka.
+                <br>**Details:** Former student leader who played a significant role in organizing
+                resistance.
+              </p>
+              <a href="#" class="btn btn-sm btn-outline-secondary mt-auto">Watch Interview</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="video-responsive card-img-top">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Placeholder Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Recollections of Witness B: Refugee Crisis</h5>
+              <p class="card-text">
+                **Summary:** First-hand account of the mass migration, life in refugee camps, and the
+                humanitarian struggle on the border.
+                <br>**Details:** A teacher displaced from Jessore, focusing on civil defense efforts.
+              </p>
+              <a href="#" class="btn btn-sm btn-outline-secondary mt-auto">Watch Interview</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="video-responsive card-img-top">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Placeholder Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Account of Engineer C: Post-War Rebuilding</h5>
+              <p class="card-text">
+                **Summary:** Testimony on the immediate challenges of reconstruction, repatriation, and
+                national unity after December 16, 1971.
+                <br>**Details:** Engineer involved in infrastructural assessment during the initial
+                independence period.
+              </p>
+              <a href="#" class="btn btn-sm btn-outline-secondary mt-auto">Watch Interview</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------- -->
+  <!-- GALLERY SECTION -->
+  <!-- ------------------------------------------------------------------- -->
+  <section id="gallery" class="Gallery py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 mb-4 text-center">
+          <h2 class="display-5 fw-normal">Gallery</h2>
+        </div>
+      </div>
+
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+
+        <!-- Using placeholder images for a functional, aesthetic preview -->
+        <div class="col">
+          <div class="thumbnail border p-1"> <a href="#">
+              <img src="https://placehold.co/600x400/198754/ffffff?text=Image+1" alt="Image 1"
+                class="img-fluid rounded">
+            </a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="thumbnail border p-1">
+            <a href="#">
+              <img src="https://placehold.co/600x400/0c6a3c/ffffff?text=Image+2" alt="Image 2"
+                class="img-fluid rounded">
+            </a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="thumbnail border p-1">
+            <a href="#">
+              <img src="https://placehold.co/600x400/198754/ffffff?text=Image+3" alt="Image 3"
+                class="img-fluid rounded">
+            </a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="thumbnail border p-1">
+            <a href="#">
+              <img src="https://placehold.co/600x400/0c6a3c/ffffff?text=Image+4" alt="Image 4"
+                class="img-fluid rounded">
+            </a>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="thumbnail border p-1">
+            <a href="#">
+              <img src="https://placehold.co/600x400/198754/ffffff?text=Image+5" alt="Image 5"
+                class="img-fluid rounded">
+            </a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="thumbnail border p-1">
+            <a href="#">
+              <img src="https://placehold.co/600x400/0c6a3c/ffffff?text=Image+6" alt="Image 6"
+                class="img-fluid rounded">
+            </a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="thumbnail border p-1">
+            <a href="#">
+              <img src="https://placehold.co/600x400/198754/ffffff?text=Image+7" alt="Image 7"
+                class="img-fluid rounded">
+            </a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="thumbnail border p-1">
+            <a href="#">
+              <img src="https://placehold.co/600x400/0c6a3c/ffffff?text=Image+8" alt="Image 8"
+                class="img-fluid rounded">
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------- -->
+  <!-- CONTACT SECTION (New) -->
+  <!-- ------------------------------------------------------------------- -->
+  <section id="contact" class="bg-success text-white py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 mx-auto text-center">
+          <h2 class="display-6 fw-normal mb-3">Contribute to the Archive</h2>
+          <p class="lead mb-4">
+            If you have documents, interviews, or photographs related to the Liberation War, please contact us.
+          </p>
+          <a href="#" class="btn btn-outline-light btn-lg">Contact Us Today</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------- -->
+  <!-- FOOTER -->
+  <!-- ------------------------------------------------------------------- -->
+  <footer>
+    <div class="container-fluid bg-dark">
+      <div class="row py-3">
+        <p class="text-center text-white my-0">© Copyright 2025 | Liberation War Archive</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Load Bootstrap JS Bundle (includes Popper) from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>

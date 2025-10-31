@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberation War Archive - Contribute</title>
+    <!-- Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- Responsive Tailwind Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg bg-success navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">L-War</a> <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-white active" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="documents.html">Documents</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="interviews.html">Interviews</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="photographs-Gallery.html">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                        <button class="btn btn-outline-light" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <section class="hero py-5 bg-gray-100">
+        <div class="container hero-text text-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800">Liberation War Archive</h1>
+                    <p class="text-lg mt-3 text-gray-600 max-w-xl mx-auto">Lorem ipsum dolor sit amet, consectetur
+                        adipisicing elit. Incidunt tempore inventore cum ut enim possimus modi laboriosam nisi, minima
+                        quis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="row g-5">
+
+            <div class="col-lg-6">
+                <h2 class="mb-4">Send Us a Message or Contribution</h2>
+                <form id="contributionForm" novalidate>
+
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" required>
+                        <div class="invalid-feedback">
+                            Please enter your full name.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="emailAddress" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="emailAddress" required>
+                        <div class="invalid-feedback">
+                            Please enter a valid email address.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" class="form-control" id="subject" required>
+                        <div class="invalid-feedback">
+                            Please enter a subject.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="messageDescription" class="form-label">Message / Material Description</label>
+                        <textarea class="form-control" id="messageDescription" rows="5" required></textarea>
+                        <div class="invalid-feedback">
+                            Please enter a message or description.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contributeFile" class="form-label">Contribute File (Optional)</label>
+                        <input class="form-control" type="file" id="contributeFile">
+                        <small class="form-text text-muted">You can upload documents, photographs, or audio files (.pdf,
+                            .jpg, .png, .mp3). Max size: 10MB.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-success mt-3">Submit</button>
+                </form>
+            </div>
+
+            <div class="col-lg-6">
+                <h2 class="mb-4">Archive Administrators</h2>
+                <div class="archive-admin-box">
+                    <p>For direct inquiries or to schedule an interview, please reach out to us:</p>
+
+                    <p>
+                        <strong>Email:</strong><br>
+                        <a href="mailto:info@liberationwararchive.org">info@liberationwararchive.org</a>
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong><br>
+                        +880 (2) 1234-5678
+                    </p>
+
+                    <p>
+                        <strong>Address:</strong><br>
+                        Rajiur Rahman Foundation<br>
+                        123 Archive Road, Dhanmondi<br>
+                        Dhaka 1205, Bangladesh
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <footer>
+        <div class="container-fluid bg-success">
+            <div class="row py-4">
+                <p class="text-center text-white my-0">@copyright 2025</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/all.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/custom.js"></script>
+
+</body>
+
+</html>

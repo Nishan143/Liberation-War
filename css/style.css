@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--bs-font-family);
+  font-weight: 700 !important;
+  /* Making headings bold */
+}
+
+.text-success {
+  color: var(--bs-success) !important;
+}
+
+/*
+        * -------------------------------------------------------------------
+        * 2. Header & Navigation (Navbar)
+        * -------------------------------------------------------------------
+        */
+
+.navbar {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  /* Subtle shadow for depth */
+}
+
+.navbar-brand {
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #fff !important;
+  /* White color for links */
+  background-color: var(--bs-dark-green);
+  /* Darker green background on active/hover */
+  border-radius: 5px;
+}
+
+.btn-outline-light {
+  border-color: #ffffff;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+  background-color: #ffffff;
+  color: var(--bs-success);
+}
+/* Existing CSS for the hero section */
+.hero {
+  background-image: url(../images/pexels-kony-xyzx-2079231-3706659.jpg);
+  background-size: cover;
+  background-position: center;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-text {
+  text-align: center;
+  color: white;
+  padding: 20px 40px;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 8px;
+  width: 90%;
+}
+
+.hero-text h1 {
+  /* Keep heading color white and font size */
+  font-size: 3em;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.hero-text p {
+  /* Keep paragraph font size */
+  font-size: 1.2em;
+  line-height: 1.6;
+}
+@media (max-width: 576px) {
+  .hero {
+    /* Reduce min-height for more compact mobile view */
+    min-height: 300px;
+  }
+  .hero-text {
+    width: 95%;
+    padding: 15px 20px; /* Reduce padding on mobile */
+  }
+  .hero-text h1 {
+    /* Reduce heading size on very small screens */
+    font-size: 2em;
+  }
+  .hero-text p {
+    /* Reduce paragraph size on very small screens */
+    font-size: 1em;
+  }
+}
+
+/* Ensures the video maintains 16:9 aspect ratio */
+.video-responsive {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio (9 / 16 = 0.5625) */
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
+}
+.video-responsive {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+  overflow: hidden;
+}
+
+.video-responsive iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Forces the iframe to fill the responsive container */
+.video-responsive iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Additional Bootstrap-like styling (assuming these are used) */
+.section-content {
+  padding: 60px 0;
+}
+.card {
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.card-title {
+  color: var(--primary-color); /* Assuming you defined --primary-color */
+}
+.doc-img {
+  width: 490px;
+  height: 300px;
+}
+.archive-admin-box {
+  background-color: #f8f9fa; /* Light background for the info box */
+  padding: 20px;
+  border-radius: 5px;
+  border: 1px solid #dee2e6;
+}
